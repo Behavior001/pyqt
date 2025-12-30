@@ -1,0 +1,112 @@
+/* --- 全局基础设置 --- */
+QMainWindow, QWidget#centralwidget {
+    background-color: #050E1A; /* 深蓝黑工业底色 */
+    color: #E0E0E0;
+    font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+/* --- 顶部标题栏 --- */
+QLabel#label_title {
+    color: #00C2FF; /* 亮蓝色标题 */
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    padding: 10px;
+}
+
+QLabel#label_time {
+    color: #00FFCC; /* 荧光绿时间显示 */
+    font-family: "Consolas", monospace;
+    font-size: 16px;
+}
+
+/* --- 左侧导航栏 --- */
+QListWidget#nav_list {
+    background-color: #0A1628;
+    border: none;
+    border-right: 2px solid #1A3050;
+    outline: none;
+    padding-top: 10px;
+}
+
+QListWidget#nav_list::item {
+    height: 60px;
+    color: #A0AEC0;
+    border-bottom: 1px solid #14253D;
+}
+
+QListWidget#nav_list::item:selected {
+    background-color: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 rgba(0, 194, 255, 0.3), stop:1 transparent);
+    color: #00C2FF;
+    border-left: 4px solid #00C2FF; /* 选中时的左侧高亮条 */
+}
+
+/* --- 视频与内容容器 --- */
+QGroupBox {
+    border: 1px solid #1A3050;
+    border-radius: 6px;
+    background-color: rgba(16, 32, 58, 0.4);
+    margin-top: 5px;
+}
+
+/* 视频显示框（精密感） */
+QLabel#label_live_video {
+    border: 2px solid #1A5A96;
+    border-radius: 4px;
+    background-color: #000000;
+}
+
+/* 右侧辅助信息小框 */
+QLabel#label_8, QLabel#label_9, QLabel#label_10, QLabel#label_11 {
+    background-color: #0D1B2E;
+    border: 1px solid #1A3050;
+    color: #00C2FF;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+/* --- 数据表格 (QTableWidget) 核心美化 --- */
+QTableWidget#tableWidget_6 {
+    background-color: transparent;
+    alternate-background-color: #0D1B2E;
+    border: 1px solid #1A5A96;
+    gridline-color: #1A3050;
+    color: #FFFFFF;
+}
+
+/* 表头美化 (借鉴截图中的浅蓝色表头) */
+QHeaderView::section {
+    background-color: #123E66; /* 科技蓝背景 */
+    color: white;
+    padding: 6px;
+    border: 1px solid #1A5A96;
+    font-weight: bold;
+    border-left: 1px solid #1A5A96; /* 强制补齐左侧线条 */
+    font-size: 13px;
+}
+
+/* 单元格选中颜色 */
+QTableWidget#tableWidget_6::item:selected {
+    background-color: rgba(0, 194, 255, 0.2);
+    color: #00FFCC;
+}
+
+/* 滚动条美化 (更细、更暗，不破坏整体感) */
+QScrollBar:vertical {
+    border: none;
+    background: #050E1A;
+    width: 8px;
+}
+QScrollBar::handle:vertical {
+    background: #1A3050;
+    min-height: 20px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #00C2FF;
+}
+
+QTableWidget::item {
+    padding: 10px; /* 增加单元格内边距，看起来更高级 */
+    border-bottom: 1px solid #1A3050; /* 行间隔线 */
+}
